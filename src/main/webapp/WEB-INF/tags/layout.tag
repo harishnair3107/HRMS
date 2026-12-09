@@ -340,7 +340,7 @@
 														<span class="menu-arrow"></span>
 													</a>
 													<ul>
-														<li><a href="employees.html">Employee Lists</a></li>
+														<li><a href="${pageContext.request.contextPath}/admin/employee-list">Employee Lists</a></li>
 														<li><a href="employees-grid.html">Employee Grid</a></li>
 														<li><a href="employee-details.html">Employee Details</a></li>
 														<li><a href="departments.html">Departments</a></li>
@@ -1516,7 +1516,7 @@
 										<span class="menu-arrow"></span>
 									</a>
 									<ul>
-										<li><a href="employees.html">Employee Lists</a></li>
+										<li><a href="${pageContext.request.contextPath}/admin/employee-list">Employee Lists</a></li>
 										<li><a href="employees-grid.html">Employee Grid</a></li>
 										<li><a href="employee-details.html">Employee Details</a></li>
 										<li><a href="departments.html">Departments</a></li>
@@ -2369,6 +2369,10 @@
 
 	<!-- Select2 JS -->
 	<script src="${pageContext.request.contextPath}/assets/plugins/select2/js/select2.min.js"></script>
+
+	<!-- Datatable JS -->
+	<script src="${pageContext.request.contextPath}/assets/js/jquery.dataTables.min.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/dataTables.bootstrap5.min.js"></script>
 
 	<!-- Color Picker JS -->
 	<script src="${pageContext.request.contextPath}/assets/plugins/@simonwep/pickr/pickr.es5.min.js"></script>
