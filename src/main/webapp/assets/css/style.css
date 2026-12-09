@@ -13609,6 +13609,18 @@ button.swal2-cancel {
   }
 }
 
+.main-wrapper {
+  width: 100%;
+}
+.page-wrapper .page-wrapper {
+  margin: 0;
+  padding: 0;
+}
+.page-wrapper .content .content {
+  padding: 0;
+  min-height: 0;
+}
+
 .page-header {
   display: -webkit-box;
   display: -ms-flexbox;

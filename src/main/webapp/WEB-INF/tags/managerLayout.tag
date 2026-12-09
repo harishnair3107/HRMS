@@ -81,7 +81,7 @@
                                         </a>
                                     </div>
                                     <div class="card-footer">
-                                        <a class="dropdown-item text-danger" href="${pageContext.request.contextPath}/Logout">
+                                        <a class="dropdown-item text-danger" href="${pageContext.request.contextPath}/logout">
                                             <i class="ti ti-logout me-2"></i>Logout
                                         </a>
                                     </div>
@@ -97,7 +97,7 @@
                    aria-expanded="false"><i class="fa fa-ellipsis-v"></i></a>
                 <div class="dropdown-menu dropdown-menu-end">
                     <a class="dropdown-item" href="${pageContext.request.contextPath}/manager/profile">My Profile</a>
-                    <a class="dropdown-item" href="${pageContext.request.contextPath}/Logout">Logout</a>
+                    <a class="dropdown-item" href="${pageContext.request.contextPath}/logout">Logout</a>
                 </div>
             </div>
         </div>
@@ -182,7 +182,7 @@
                     </li>
 
                     <li class="mt-3">
-                        <a href="${pageContext.request.contextPath}/Logout">
+                        <a href="${pageContext.request.contextPath}/logout">
                             <i class="ti ti-logout"></i>
                             <span>Logout</span>
                         </a>

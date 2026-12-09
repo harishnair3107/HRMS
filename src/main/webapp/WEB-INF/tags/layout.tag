@@ -1,7 +1,8 @@
 <%@ tag language="java" pageEncoding="UTF-8" body-content="scriptless" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="en">
-
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <head>
 
@@ -54,7 +55,7 @@
 	<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/dataTables.bootstrap5.min.css?v=2">
 
 	<!-- Main CSS -->
-	<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=2">
+	<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=3">
 
 
 
@@ -1170,52 +1171,99 @@
 									</div>
 								</div>
 							</div>
-							<div class="dropdown profile-dropdown">
-								<a href="javascript:void(0);" class="dropdown-toggle d-flex align-items-center"
-									data-bs-toggle="dropdown">
-									<span class="avatar avatar-sm online">
-										<img src="${pageContext.request.contextPath}/assets/img/profiles/avatar-12.jpg" alt="Img" class="img-fluid rounded-circle">
-									</span>
-								</a>
-								<div class="dropdown-menu shadow-none">
-									<div class="card mb-0">
-										<div class="card-header">
-											<div class="d-flex align-items-center">
-												<span class="avatar avatar-lg me-2 avatar-rounded">
-													<img src="${pageContext.request.contextPath}/assets/img/profiles/avatar-12.jpg" alt="img">
-												</span>
-												<div>
-													<h5 class="mb-0">Kevin Larry</h5>
-													<p class="fs-12 fw-medium mb-0">warren@example.com</p>
-												</div>
-											</div>
-										</div>
-										<div class="card-body">
-											<a class="dropdown-item d-inline-flex align-items-center p-0 py-2" href="profile.html">
-												<i class="ti ti-user-circle me-1"></i>My Profile
-											</a>
-											<a class="dropdown-item d-inline-flex align-items-center p-0 py-2" href="bussiness-settings.html">
-												<i class="ti ti-settings me-1"></i>Settings
-											</a>
-											
-											<a class="dropdown-item d-inline-flex align-items-center p-0 py-2" href="profile-settings.html">
-												<i class="ti ti-circle-arrow-up me-1"></i>My Account
-											</a>
-											<a class="dropdown-item d-inline-flex align-items-center p-0 py-2" href="knowledgebase.html">
-												<i class="ti ti-question-mark me-1"></i>Knowledge Base
-											</a>
-										</div>
-										<div class="card-footer">
-											<a class="dropdown-item d-inline-flex align-items-center p-0 py-2" href="login.html">
-												<i class="ti ti-login me-2"></i>Logout
-											</a>
-										</div>
-									</div>
-								</div>
-							</div>
+							
+
+<div class="dropdown profile-dropdown">
+
+    <!-- Profile Toggle -->
+    <a href="javascript:void(0);"
+       class="dropdown-toggle d-flex align-items-center"
+       data-bs-toggle="dropdown"
+       aria-expanded="false">
+
+        <span class="avatar avatar-sm online">
+            <img src="${pageContext.request.contextPath}/assets/img/profiles/avatar-12.jpg"
+                 alt="Profile"
+                 class="img-fluid rounded-circle">
+        </span>
+
+        <span class="ms-2 d-none d-xl-block">
+            <span class="d-block fw-semibold text-dark">
+                <c:out value="${sessionScope.userName}"/>
+            </span>
+            <span class="d-block fs-11 text-muted">
+                <c:out value="${sessionScope.role}"/>
+            </span>
+        </span>
+
+        <i class="ti ti-chevron-down ms-2 fs-12"></i>
+    </a>
+
+    <!-- Profile Dropdown -->
+    <div class="dropdown-menu dropdown-menu-end shadow-sm">
+
+        <div class="card mb-0 border-0">
+
+            <!-- User Information -->
+            <div class="card-header">
+                <div class="d-flex align-items-center">
+
+                    <span class="avatar avatar-lg me-2 avatar-rounded">
+                        <img src="${pageContext.request.contextPath}/assets/img/profiles/avatar-12.jpg"
+                             alt="Profile">
+                    </span>
+
+                    <div>
+                        <h5 class="mb-1">
+                            <c:out value="${sessionScope.userName}"/>
+                        </h5>
+
+                        <p class="fs-12 text-muted mb-1">
+                            <c:out value="${sessionScope.email}"/>
+                        </p>
+
+                        <span class="badge bg-success">
+                            <c:out value="${sessionScope.role}"/>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Menu Items -->
+            <div class="card-body">
+
+                <a class="dropdown-item d-flex align-items-center py-2"
+                   href="profile.html">
+                    <i class="ti ti-user-circle me-2"></i>
+                    My Profile
+                </a>
+
+                <a class="dropdown-item d-flex align-items-center py-2"
+                   href="profile-settings.html">
+                    <i class="ti ti-settings me-2"></i>
+                    Settings
+                </a>
+
+            </div>
+
+            <!-- Logout -->
+            <div class="card-footer">
+                <a class="dropdown-item d-flex align-items-center py-2 text-danger"
+                   href="${pageContext.request.contextPath}/logout">
+
+                    <i class="ti ti-logout me-2"></i>
+                    Logout
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
 						</div>
 					</div>
 				</div>
+
 
 				<!-- Mobile Menu -->
 				<div class="dropdown mobile-user-menu">
@@ -1223,7 +1271,7 @@
 					<div class="dropdown-menu dropdown-menu-end">
 						<a class="dropdown-item" href="profile.html">My Profile</a>
 						<a class="dropdown-item" href="profile-settings.html">Settings</a>
-						<a class="dropdown-item" href="login.html">Logout</a>
+						<a class="dropdown-item" href="${pageContext.request.contextPath}/logout">Logout</a>
 					</div>
 				</div>
 				<!-- /Mobile Menu -->

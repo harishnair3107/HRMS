@@ -4,6 +4,7 @@ package services;
 import dao.EmployeeDao;
 import dto.Employee;
 import dto.EmployeeInsertDTO;
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -91,6 +92,10 @@ public int insertEmployee(EmployeeInsertDTO employee) throws SQLException {
     }
 
   
+
+    employee.setPassword(
+        BCrypt.hashpw(employee.getPassword(), BCrypt.gensalt(12))
+    );
 
     EmployeeDao employeeDAO = new EmployeeDao();
 
