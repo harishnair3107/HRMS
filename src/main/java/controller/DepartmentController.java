@@ -32,7 +32,6 @@ public class DepartmentController extends HttpServlet {
 
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-
         try {
             List<DepartmentDTO> departments =
                     departmentService.getAllDepartments();

@@ -1234,8 +1234,8 @@
 										<span class="menu-arrow"></span>
 									</a>
 									<ul>
-										<li><a href="departments.html"> Add Departments</a></li>
-										<li><a href="designations.html">Add Designations</a></li>
+										<li><a href="${pageContext.request.contextPath}/admin/addDepartment"> Add Departments</a></li>
+										<li><a href="${pageContext.request.contextPath}/admin/addDesignation">Add Designations</a></li>
 										<li><a href="designations.html">Add Role</a></li>
 										<li><a href="${pageContext.request.contextPath}/admin/employee-list">Employee Lists</a></li>
 										<li><a href="employees-grid.html">Employee Grid</a></li>
