@@ -107,7 +107,8 @@
 					</div>
 					<div class="card-body p-0">
 						<div class="custom-datatable-filter table-responsive">
-							<table class="table datatable">
+							<table class=
+							"table datatable">
 								<thead class="thead-light">
 									<tr>
 										<th class="no-sort">
@@ -122,283 +123,60 @@
 										<th></th>
 									</tr>
 								</thead>
-								<tbody>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											
-												<h6 class="fw-medium fs-14 text-dark">Accountant</h6>
-											
-										
-										</td>
-										<td>Finance</td>
-										<td>
-											10
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_designation"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											
-												<h6 class="fw-medium fs-14 text-dark">App Developer</h6>
-										
-										
-										</td>
-										<td>Application Development</td>
-										<td>
-											15
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_designation"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											
-											<h6 class="fw-medium fs-14 text-dark">Technician</h6>
-											
-										
-										</td>
-										<td>IT Management</td>
-										<td>
-											08
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_designation"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											
-											<h6 class="fw-medium fs-14 text-dark">Web Developer</h6>
-											
-										
-										</td>
-										<td>Web Development</td>
-										<td>
-											10
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_designation"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											
-											<h6 class="fw-medium fs-14 text-dark">Sales Executive Officer</h6>
-										
-										</td>
-										<td>Sales</td>
-										<td>
-											10
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_designation"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											
-											<h6 class="fw-medium fs-14 text-dark">Designer</h6>
-										
-										</td>
-										<td>UI / UX</td>
-										<td>
-											15
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_designation"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											
-											<h6 class="fw-medium fs-14 text-dark">Account Manager</h6>
-										
-										</td>
-										<td>Account Management</td>
-										<td>
-											08
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_designation"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											
-											<h6 class="fw-medium fs-14 text-dark">SEO Analyst</h6>
-										
-										</td>
-										<td>Marketing</td>
-										<td>
-											10
-										</td>
-										<td>
-											<span class="badge badge-danger d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Inactive
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_designation"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											
-											<h6 class="fw-medium fs-14 text-dark">Admin</h6>
-										
-										</td>
-										<td>Administration</td>
-										<td>
-											05
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_designation"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="form-check form-check-md">
-												<input class="form-check-input" type="checkbox">
-											</div>
-										</td>
-										<td>
-											
-											<h6 class="fw-medium fs-14 text-dark">Business Analyst</h6>
-										
-										</td>
-										<td>Business Development</td>
-										<td>
-											07
-										</td>
-										<td>
-											<span class="badge badge-success d-inline-flex align-items-center badge-xs">
-												<i class="ti ti-point-filled me-1"></i>Active
-											</span>
-										</td>
-										<td>
-											<div class="action-icon d-inline-flex">
-												<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_designation"><i class="ti ti-edit"></i></a>
-												<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
-											</div>
-										</td>
-									</tr>
-								</tbody>
-							</table>
+									
+<tbody>
+    <c:forEach var="designation" items="${designations}">
+        <tr>
+            <td>
+                <div class="form-check form-check-md">
+                    <input class="form-check-input" type="checkbox">
+                </div>
+            </td>
+
+            <td>
+                <h6 class="fw-medium fs-14 text-dark">
+                    <c:out value="${designation.designationName}"/>
+                </h6>
+            </td>
+
+            <td>
+                <c:out value="${designation.departmentName}"/>
+            </td>
+
+            <td>
+                <c:out value="${designation.employeeCount}"/>
+            </td>
+
+            <td>
+                <c:choose>
+                    <c:when test="${designation.status == 'Active'}">
+                        <span class="badge badge-success badge-xs">Active</span>
+                    </c:when>
+                    <c:otherwise>
+                        <span class="badge badge-danger badge-xs">Inactive</span>
+                    </c:otherwise>
+                </c:choose>
+            </td>
+
+            <td>
+                <div class="action-icon d-inline-flex">
+                    <a href="#" class="me-2"
+                       data-bs-toggle="modal"
+                       data-bs-target="#edit_designation">
+                        <i class="ti ti-edit"></i>
+                    </a>
+                    <a href="javascript:void(0);"
+                       data-bs-toggle="modal"
+                       data-bs-target="#delete_modal">
+                        <i class="ti ti-trash"></i>
+                    </a>
+                </div>
+            </td>
+        </tr>
+    </c:forEach>
+</tbody>
+
+</table>
 						</div>
 					</div>
 				</div>
@@ -421,28 +199,48 @@
 							<i class="ti ti-x"></i>
 						</button>
 					</div>
-					<form action="designations.html">
+					<form action="${pageContext.request.contextPath}/admin/addDesignation"
+      						method="post">
+
 						<div class="modal-body pb-0">
 							<div class="row">
 								<div class="col-md-12">
 									<div class="mb-3">
 										<label class="form-label">Designation Name</label>
-										<input type="text" class="form-control">
+										<input type="text"
+									       name="name"
+									       class="form-control"
+									       required>
 									</div>	
 								</div>
 								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">Department Name</label>
-										<input type="text" class="form-control">
-									</div>	
+								    <div class="mb-3">
+								        <label class="form-label">Department Name</label>
+								
+								        <select class="select form-select"
+								                name="departmentId"
+								                required>
+								
+								            <option value="">Select Department</option>
+								
+								            <c:forEach var="department" items="${departments}">
+								                <option value="${department.departmentId}">
+								                    <c:out value="${department.name}"/>
+								                </option>
+								            </c:forEach>
+								
+								        </select>
+								    </div>
 								</div>
 								<div class="col-md-12">
 									<div class="mb-3">
 										<label class="form-label">Status</label>
-										<select class="select">
-											<option>Select</option>
-											<option>Active</option>
-											<option>Inactive</option>
+										<select class="select form-select"
+										        name="status"
+										        required>
+										    <option value="">Select Status</option>
+										    <option value="Active">Active</option>
+										    <option value="Inactive">Inactive</option>
 										</select>
 									</div>
 								</div>

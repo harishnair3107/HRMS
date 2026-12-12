@@ -134,7 +134,15 @@
                             <i class="ti ti-calendar-check"></i><span>Attendance</span><span class="menu-arrow"></span>
                         </a>
                         <ul>
-                            <li><a href="${pageContext.request.contextPath}/employee/leaves">Leaves</a></li>
+                             <li class="submenu">
+		                        <a href="javascript:void(0);">
+		                            <i class="ti ti-users"></i><span>Leaves</span><span class="menu-arrow"></span>
+		                        </a>
+		                        <ul>
+		                            <li><a href="${pageContext.request.contextPath}/employee/profile">Apply Leave</a></li>
+		                            <li><a href="${pageContext.request.contextPath}/employee/profile">Leave Details</a></li>
+		                        </ul>
+		                    </li>
                             <li><a href="${pageContext.request.contextPath}/employee/attendance">Attendance (Employee)</a></li>
                             <li><a href="${pageContext.request.contextPath}/employee/timesheet">Timesheet</a></li>
                         </ul>
