@@ -55,15 +55,12 @@ public class EmployeeInsertController extends HttpServlet {
             }
 
             EmployeeInsertDTO employee = new EmployeeInsertDTO();
-            String hashedPassword = BCrypt.hashpw(
-                    employee.getPassword(),
-                    BCrypt.gensalt(12)
-                );
+           
 
             employee.setFirstName(request.getParameter("firstName"));
             employee.setLastName(request.getParameter("lastName"));
             employee.setEmail(request.getParameter("email"));
-            employee.setPassword(hashedPassword);
+            employee.setPassword(request.getParameter("password"));
             employee.setPhoneNumber(request.getParameter("phoneNumber"));
             employee.setJoiningDate(request.getParameter("joiningDate"));
             employee.setDepartmentId(

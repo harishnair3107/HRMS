@@ -49,20 +49,15 @@ public class AuthDAO implements IAuth {
 
                 boolean passwordMatched = false;
 
-                if (storedPassword.startsWith("$2a$")
-                        || storedPassword.startsWith("$2b$")
-                        || storedPassword.startsWith("$2y$")) {
-                    String normalizedHash = storedPassword.startsWith("$2a$")
-                            ? storedPassword
-                            : "$2a$" + storedPassword.substring(4);
+                if (storedPassword.startsWith("$2")) {
                     try {
                         passwordMatched =
-                                BCrypt.checkpw(password, normalizedHash);
+                            BCrypt.checkpw(password, storedPassword);
                     } catch (IllegalArgumentException e) {
-                        // Invalid or malformed stored BCrypt hash
+                        e.printStackTrace();
                         return null;
                     }
-                } else {
+                }else {
                     passwordMatched = password.equals(storedPassword);
                 }
 

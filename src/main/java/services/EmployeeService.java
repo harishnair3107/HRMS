@@ -44,7 +44,9 @@ public boolean toggleEmployeeStatus(int employeeId)
     return employeeDao.toggleEmployeeStatus(employeeId);
 }
 public int insertEmployee(EmployeeInsertDTO employee) throws SQLException {
-
+     
+	
+	   System.out.println(">>> EmployeeService insertEmployee CALLED");
     if (employee == null) {
         throw new IllegalArgumentException("Employee details are required.");
     }
@@ -93,13 +95,37 @@ public int insertEmployee(EmployeeInsertDTO employee) throws SQLException {
 
   
 
-    employee.setPassword(
-        BCrypt.hashpw(employee.getPassword(), BCrypt.gensalt(12))
+ // 1. Get original password entered by admin
+   
+
+    // 3. Verify hash immediately
+ // STEP 1: Get original password
+    String rawPassword = employee.getPassword();
+
+    // STEP 2: Debug password received
+    System.out.println("Password length received: " + rawPassword.length());
+    System.out.println("Password received correctly: " +
+            rawPassword.equals("12345678"));
+
+    // STEP 3: Generate BCrypt hash
+    String hashedPassword = BCrypt.hashpw(
+            rawPassword,
+            BCrypt.gensalt(12)
     );
 
-    EmployeeDao employeeDAO = new EmployeeDao();
+    // STEP 4: Verify hash
+    System.out.println("Hash verification: " +
+            BCrypt.checkpw(rawPassword, hashedPassword));
 
-    return employeeDAO.insertEmployee(employee);
+    // STEP 5: Save hash in DTO
+    employee.setPassword(hashedPassword);
+
+    // STEP 6: Insert employee into database
+    int employeeId = employeeDao.insertEmployee(employee);
+
+    System.out.println("Employee inserted with ID: " + employeeId);
+
+    return employeeId;
 }
 
 }

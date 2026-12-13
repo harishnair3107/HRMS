@@ -832,6 +832,16 @@
 	<!-- Custom JS -->
 	<script src="${pageContext.request.contextPath}/assets/js/todo.js"></script>
 	<script src="${pageContext.request.contextPath}/assets/js/theme-colorpicker.js"></script>
+	<script>
+    if (window.jQuery) {
+        jQuery.each(['datetimepicker', 'theiaStickySidebar'], function (i, name) {
+            if (!jQuery.fn[name]) {
+                console.warn(name + ' plugin is not loaded');
+                jQuery.fn[name] = function () { return this; };
+            }
+        });
+    }
+</script>
 	<script src="${pageContext.request.contextPath}/assets/js/script.js"></script>
    
 
