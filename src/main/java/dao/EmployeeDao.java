@@ -2,7 +2,9 @@
 package dao;
 
 import dto.Employee;
+import dto.EmployeeFilterDTO;
 import dto.EmployeeInsertDTO;
+import dto.EmployeeListDTO;
 import interfaces.IEmployee;
 import utils.DBConnection;
 
@@ -133,6 +135,110 @@ public int insertEmployee(EmployeeInsertDTO employee) throws SQLException {
 
     throw new SQLException("Employee was inserted, but ID was not returned.");
 }
+public void setEmployeeFilterParameters( CallableStatement cs,EmployeeFilterDTO filter) throws SQLException {
+	
+    if (filter.getFromDate() == null) {
+        cs.setNull(1, Types.DATE);
+    } else {
+        cs.setDate(1, Date.valueOf(filter.getFromDate()));
+    }
+
+    if (filter.getToDate() == null) {
+        cs.setNull(2, Types.DATE);
+    } else {
+        cs.setDate(2, Date.valueOf(filter.getToDate()));
+    }
+
+    cs.setString(3, filter.getDesignation());
+    cs.setString(4, filter.getStatus());
+    cs.setString(5, filter.getSort());
+}
+
+public int getFilteredEmployeeCount(EmployeeFilterDTO filter)
+        throws SQLException {
+
+    String sql = "{CALL sp_employee_count(?, ?, ?, ?, ?)}";
+
+    try (Connection con = DBConnection.getConnection();
+         CallableStatement cs = con.prepareCall(sql)) {
+
+        setEmployeeFilterParameters(cs, filter);
+
+        try (ResultSet rs = cs.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt("total");
+            }
+        }
+    }
+
+    return 0;
+}
+
+public List<EmployeeListDTO> getFilteredEmployees(
+        EmployeeFilterDTO filter, int limit, int offset)
+        throws SQLException {
+
+    List<EmployeeListDTO> employees = new ArrayList<>();
+
+    String sql = "{CALL sp_employee_list(?, ?, ?, ?, ?, ?, ?)}";
+
+    try (Connection con = DBConnection.getConnection();
+         CallableStatement cs = con.prepareCall(sql)) {
+
+        setEmployeeFilterParameters(cs, filter);
+        cs.setInt(6, limit);
+        cs.setInt(7, offset);
+
+        try (ResultSet rs = cs.executeQuery()) {
+
+            while (rs.next()) {
+
+                EmployeeListDTO emp = new EmployeeListDTO();
+
+                emp.setEmployeeId(rs.getInt("employeeId"));
+                emp.setFirstName(rs.getString("firstName"));
+                emp.setLastName(rs.getString("lastName"));
+                emp.setEmployeeName(rs.getString("employeeName"));
+                emp.setEmail(rs.getString("email"));
+                emp.setPhone(rs.getString("phone"));
+                emp.setDepartmentId(rs.getInt("departmentId"));
+                emp.setDepartment(rs.getString("department"));
+                emp.setDesignationId(rs.getInt("designationId"));
+                emp.setDesignation(rs.getString("designation"));
+                emp.setJoiningDate(rs.getString("joiningDate"));
+                emp.setStatus(rs.getString("status"));
+                emp.setProfilePicture(rs.getString("profilePicture"));
+                emp.setAbout(rs.getString("about"));
+
+                employees.add(emp);
+            }
+        }
+    }
+
+    return employees;
+}
+
+public List<String> getDesignationOptions() throws SQLException {
+
+    List<String> designations = new ArrayList<>();
+
+    String sql = "{CALL sp_employee_designation_options()}";
+
+    try (Connection con = DBConnection.getConnection();
+         CallableStatement cs = con.prepareCall(sql);
+         ResultSet rs = cs.executeQuery()) {
+
+        while (rs.next()) {
+            designations.add(rs.getString("name"));
+        }
+    }
+
+    return designations;
+}
+
+
+
+
 
 
 }

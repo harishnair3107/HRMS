@@ -33,10 +33,10 @@
 								</a>
 								<ul class="dropdown-menu  dropdown-menu-end p-3">
 									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
+										<a href="${pageContext.request.contextPath}/admin/export?type=departments&format=pdf" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
 									</li>
 									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
+										<a href="${pageContext.request.contextPath}/admin/export?type=departments&format=xlsx" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
 									</li>
 								</ul>
 							</div>
@@ -59,40 +59,41 @@
 						<h5>Department List</h5>
 						<div class="d-flex my-xl-auto right-content align-items-center flex-wrap row-gap-3">
 							<div class="dropdown me-3">
-								<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
-									Status
-								</a>
-								<ul class="dropdown-menu  dropdown-menu-end p-3">
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1">Active</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1">Inactive</a>
-									</li>
-								</ul>
-							</div>
-							<div class="dropdown">
-								<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
-									Sort By : Last 7 Days
-								</a>
-								<ul class="dropdown-menu  dropdown-menu-end p-3">
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1">Recently Added</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1">Ascending</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1">Desending</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1">Last Month</a>
-									</li>
-									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1">Last 7 Days</a>
-									</li>
-								</ul>
-							</div>
+
+    <a href="javascript:void(0);"
+       class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+       data-bs-toggle="dropdown">
+
+        ${empty selectedStatus ? 'All Status' : selectedStatus}
+
+    </a>
+
+    <ul class="dropdown-menu dropdown-menu-end p-3">
+
+        <li>
+            <a href="${pageContext.request.contextPath}/admin/addDepartment?status=All"
+               class="dropdown-item rounded-1">
+                All
+            </a>
+        </li>
+
+        <li>
+            <a href="${pageContext.request.contextPath}/admin/addDepartment?status=Active"
+               class="dropdown-item rounded-1">
+                Active
+            </a>
+        </li>
+
+        <li>
+            <a href="${pageContext.request.contextPath}/admin/addDepartment?status=Inactive"
+               class="dropdown-item rounded-1">
+                Inactive
+            </a>
+        </li>
+
+    </ul>
+
+</div>
 						</div>
 					</div>
 					<div class="card-body p-0">
@@ -160,21 +161,42 @@
 								                    </td>
 								
 								                    <td>
-								                        <div class="action-icon d-inline-flex">
-								
-								                            <a href="#"
-								                               class="me-2"
-								                               title="Edit">
-								                                <i class="ti ti-edit"></i>
-								                            </a>
-								
-								                            <a href="javascript:void(0);"
-								                               title="Delete">
-								                                <i class="ti ti-trash"></i>
-								                            </a>
-								
-								                        </div>
-								                    </td>
+													    <div class="action-icon d-inline-flex">
+													
+													        <!-- Edit -->
+													        <a href="javascript:void(0);"
+													           class="me-2 edit-department-btn"
+													           title="Edit"
+													           data-id="${department.departmentId}"
+													           data-name="${department.name}"
+													           data-status="${department.status}"
+													           data-bs-toggle="modal"
+													           data-bs-target="#edit_department">
+													            <i class="ti ti-edit"></i>
+													        </a>
+													
+													        <!-- Deactivate only when Active -->
+													        <c:if test="${department.status eq 'Active'}">
+													            <a href="javascript:void(0);"
+													               title="Deactivate"
+													               data-id="${department.departmentId}"
+													               data-bs-toggle="modal"
+													               data-bs-target="#delete_modal"
+													               class="deactivate-department-btn">
+													                <i class="ti ti-trash"></i>
+													            </a>
+													        </c:if>
+
+        <!-- Inactive: no deactivate action -->
+        <c:if test="${department.status eq 'Inactive'}">
+            <span class="text-muted"
+                  title="Already inactive">
+                <i class="ti ti-trash"></i>
+            </span>
+        </c:if>
+
+    </div>
+</td>
 								
 								                </tr>
 								
@@ -297,32 +319,59 @@
 							<i class="ti ti-x"></i>
 						</button>
 					</div>
-					<form action="departments.html">
-						<div class="modal-body pb-0">
-							<div class="row">
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">Department Name</label>
-										<input type="text" class="form-control" value="Finance">
-									</div>	
-								</div>
-								<div class="col-md-12">
-									<div class="mb-3">
-										<label class="form-label">Status</label>
-										<select class="select">
-											<option>Select</option>
-											<option selected>Active</option>
-											<option>Inactive</option>
-										</select>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="modal-footer">
-							<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
-							<button type="submit" class="btn btn-primary">Save Department</button>
-						</div>
-					</form>
+					<form action="${pageContext.request.contextPath}/admin/updateDepartment"
+      method="post">
+
+    <div class="modal-body pb-0">
+        <div class="row">
+
+            <input type="hidden"
+                   name="departmentId"
+                   id="editDepartmentId">
+
+            <div class="col-md-12">
+                <div class="mb-3">
+                    <label class="form-label">Department Name</label>
+
+                    <input type="text"
+                           name="departmentName"
+                           id="editDepartmentName"
+                           class="form-control"
+                           maxlength="100"
+                           required>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+
+                    <select name="status"
+                            id="editDepartmentStatus"
+                            class="form-select"
+                            required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button"
+                class="btn btn-light me-2"
+                data-bs-dismiss="modal">
+            Cancel
+        </button>
+
+        <button type="submit" class="btn btn-primary">
+            Save Department
+        </button>
+    </div>
+
+</form>
 				</div>
 			</div>
 		</div>
@@ -330,39 +379,88 @@
 
 		<!-- Delete Modal -->
 		<div class="modal fade" id="delete_modal">
-			<div class="modal-dialog modal-dialog-centered">
-				<div class="modal-content">
-					<div class="modal-body text-center">
-						<span class="avatar avatar-xl bg-transparent-danger text-danger mb-3">
-							<i class="ti ti-trash-x fs-36"></i>
-						</span>
-						<h4 class="mb-1">Confirm Delete</h4>
-						<p class="mb-3">You want to delete all the marked items, this cant be undone once you delete.</p>
-						<div class="d-flex justify-content-center">
-							<a href="javascript:void(0);" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</a>
-							<a href="departments.html" class="btn btn-danger">Yes, Delete</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-body text-center">
+
+                <span class="avatar avatar-xl bg-transparent-danger text-danger mb-3">
+                    <i class="ti ti-trash-x fs-36"></i>
+                </span>
+
+                <h4 class="mb-1">Deactivate Department?</h4>
+
+                <p class="text-muted">
+                    This department will become inactive.
+                    You can reactivate it later using Edit.
+                </p>
+
+                <form action="${pageContext.request.contextPath}/admin/deactivateDepartment"
+                      method="post">
+
+                    <input type="hidden"
+                           name="departmentId"
+                           id="deactivateDepartmentId">
+
+                    <input type="hidden"
+                           name="status"
+                           value="${selectedStatus}">
+
+                    <div class="d-flex justify-content-center">
+
+                        <button type="button"
+                                class="btn btn-light me-3"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Yes, Deactivate
+                        </button>
+
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
 		<!-- /Delete Modal -->
-		<div class="modal fade" id="delete_modal">
-			<div class="modal-dialog modal-dialog-centered">
-				<div class="modal-content">
-					<div class="modal-body text-center">
-						<span class="avatar avatar-xl bg-transparent-danger text-danger mb-3">
-							<i class="ti ti-trash-x fs-36"></i>
-						</span>
-						<h4 class="mb-1">Confirm Delete</h4>
-						<p class="mb-3">You want to delete all the marked items, this cant be undone once you delete.</p>
-						<div class="d-flex justify-content-center">
-							<a href="javascript:void(0);" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</a>
-							<a href="designations.html" class="btn btn-danger">Yes, Delete</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	
+		<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Populate Delete modal
+    document.querySelectorAll(".deactivate-department-btn")
+        .forEach(function (button) {
+
+            button.addEventListener("click", function () {
+                document.getElementById("deactivateDepartmentId").value =
+                    this.dataset.id;
+            });
+
+        });
+
+    // Populate Edit modal
+    document.querySelectorAll(".edit-department-btn")
+        .forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                document.getElementById("editDepartmentId").value =
+                    this.dataset.id;
+
+                document.getElementById("editDepartmentName").value =
+                    this.dataset.name;
+
+                document.getElementById("editDepartmentStatus").value =
+                    this.dataset.status;
+
+            });
+
+        });
+
+});
+</script>
+		
 </layout:layout>

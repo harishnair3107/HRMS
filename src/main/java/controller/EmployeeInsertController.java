@@ -17,6 +17,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 import services.EmployeeService;
+import utils.EmailUtil;
 
 @WebServlet("/add-employee")
 @MultipartConfig(
@@ -55,7 +56,6 @@ public class EmployeeInsertController extends HttpServlet {
             }
 
             EmployeeInsertDTO employee = new EmployeeInsertDTO();
-           
 
             employee.setFirstName(request.getParameter("firstName"));
             employee.setLastName(request.getParameter("lastName"));
@@ -139,6 +139,21 @@ public class EmployeeInsertController extends HttpServlet {
                 employeeService.insertEmployee(employee);
 
             if (employeeId > 0) {
+
+                // Email the login details to the address the admin entered
+                int port = request.getServerPort();
+                String loginUrl = request.getScheme() + "://"
+                        + request.getServerName()
+                        + (port == 80 || port == 443 ? "" : ":" + port)
+                        + request.getContextPath() + "/index.jsp";
+
+                EmailUtil.sendWelcomeEmailAsync(
+                    employee.getEmail(),
+                    employee.getFirstName(),
+                    password,
+                    loginUrl
+                );
+
                 response.sendRedirect(
                     request.getContextPath() + "/admin/employee-list"
                 );

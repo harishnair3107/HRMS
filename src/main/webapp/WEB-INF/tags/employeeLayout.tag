@@ -230,8 +230,17 @@
 <script src="${pageContext.request.contextPath}/assets/js/bootstrap.bundle.min.js"></script>
 <script src="${pageContext.request.contextPath}/assets/js/feather.min.js"></script>
 <script src="${pageContext.request.contextPath}/assets/js/jquery.slimscroll.min.js"></script>
-
-
+<script>
+    // Keeps script.js from crashing when a plugin it calls is not loaded
+    if (window.jQuery) {
+        jQuery.each(['datetimepicker', 'theiaStickySidebar'], function (i, name) {
+            if (!jQuery.fn[name]) {
+                console.warn(name + ' plugin is not loaded');
+                jQuery.fn[name] = function () { return this; };
+            }
+        });
+    }
+</script>
 <script src="${pageContext.request.contextPath}/assets/js/script.js"></script>
 </body>
 </html>

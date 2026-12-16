@@ -30,10 +30,10 @@
 								</a>
 								<ul class="dropdown-menu  dropdown-menu-end p-3">
 									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
+										<a href="${pageContext.request.contextPath}/admin/export?type=roles&format=pdf" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
 									</li>
 									<li>
-										<a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
+										<a href="${pageContext.request.contextPath}/admin/export?type=roles&format=xlsx" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
 									</li>
 								</ul>
 							</div>

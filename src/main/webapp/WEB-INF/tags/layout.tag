@@ -523,7 +523,7 @@
 										<span class="menu-arrow"></span>
 									</a>
 									<ul>
-										<li><a href="index.html" class="active">Admin Dashboard</a></li>
+										<li><a href="${pageContext.request.contextPath}/admin/dashboard" class="active">Admin Dashboard</a></li>
 										
 									</ul>
 								</li>
@@ -555,9 +555,9 @@
 										<span class="menu-arrow"></span>
 									</a>
 									<ul>
-										<li><a href="tickets.html">Add Events</a></li>
-										<li><a href="ticket-details.html">Add Master Event</a></li>
-										<li><a href="ticket-details.html"> Event List</a></li>
+										<li><a href="${pageContext.request.contextPath}/admin/event?action=add">Add Events</a></li>
+					<li><a href="${pageContext.request.contextPath}/admin/event?action=type">Add Event Type</a></li>
+					<li><a href="${pageContext.request.contextPath}/admin/event?action=list">Event List</a></li>
 									</ul>
 								</li>
 								<li class="submenu">
@@ -676,9 +676,9 @@
 										<span class="menu-arrow"></span>
 									</a>
 									<ul>
-										<li><a href="training.html">Training List</a></li>
-										<li><a href="trainers.html">Trainers</a></li>
-										<li><a href="training-type.html">Training Type</a></li>
+										<li><a href="${pageContext.request.contextPath}/admin/training">Training List</a></li>
+										<li><a href="${pageContext.request.contextPath}/admin/training?action=trainer">Trainers</a></li>
+										<li><a href="${pageContext.request.contextPath}/admin/training?action=type">Training Type</a></li>
 									</ul>
 								</li>
 								<li class="submenu">

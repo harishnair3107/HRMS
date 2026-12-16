@@ -47,7 +47,7 @@
 			<span class="input-icon-addon">
 				<i class="ti ti-calendar text-gray-9"></i>
 			</span>
-			<input type="text" class="form-control datetimepicker" value="15 Apr 2025">
+			<input type="text" class="form-control datetimepicker" value="${fn:escapeXml(TodayText)}">
 		</div>
 		<div class="ms-2 head-icons">
 			<a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
@@ -58,10 +58,12 @@
 </div>
 <!-- /Breadcrumb -->
 
+<c:if test="${not empty ApprovedLeaveDate}">
 <div class="alert bg-secondary-transparent alert-dismissible fade show mb-4">
-	Your Leave Request on“24th April 2024”has been Approved!!!
+	Your Leave Request on“<c:out value="${ApprovedLeaveDate}"/>”has been Approved!!!
 	<button type="button" class="btn-close fs-14" data-bs-dismiss="alert" aria-label="Close"><i class="ti ti-x"></i></button>
 </div>
+</c:if>
 <div class="row">
 	<div class="col-xl-4 d-flex">
 		<div class="card position-relative flex-fill">
@@ -242,13 +244,13 @@
 					<h5>Leave Details</h5>
 					<div class="dropdown">
 						<a href="javascript:void(0);" class="btn btn-white border btn-sm d-inline-flex align-items-center" data-bs-toggle="dropdown">
-							<i class="ti ti-calendar me-1"></i>2024
+							<i class="ti ti-calendar me-1"></i>${SelectedYear}
 						</a>
 						<ul class="dropdown-menu dropdown-menu-end p-3">
-							<li><a href="javascript:void(0);" class="dropdown-item rounded-1">2024</a></li>
-							<li><a href="javascript:void(0);" class="dropdown-item rounded-1">2023</a></li>
-							<li><a href="javascript:void(0);" class="dropdown-item rounded-1">2022</a></li>
-						</ul>
+								<c:forEach var="y" items="${Years}">
+									<li><a href="?year=${y}" class="dropdown-item rounded-1">${y}</a></li>
+								</c:forEach>
+							</ul>
 					</div>
 				</div>
 			</div>
@@ -281,7 +283,7 @@
 					<div class="col-sm-6">
 						<div class="mb-4">
 							<span class="d-block mb-1">Worked Days</span>
-							<h4>${240 - Absent}</h4> <!-- Example calculation -->
+							<h4>${WorkedDays}</h4>
 						</div>
 					</div>
 					<div class="col-sm-6">
@@ -308,10 +310,10 @@
 		<div class="card flex-fill">
 			<div class="card-body">
 				<div class="mb-3 text-center">
-					<h6 class="fw-medium text-gray-5 mb-2">Good Morning, <c:out value="${User.firstName}"/></h6>
+					<h6 class="fw-medium text-gray-5 mb-2"><c:out value="${Greeting}"/>, <c:out value="${User.firstName}"/></h6>
 					<h4><c:out value="${CurrentTime}"/>, <c:choose><c:when test="${not empty model.date}"><fmt:formatDate value="${model.date}" pattern="dd MMM yyyy"/></c:when><c:otherwise>No Date Available</c:otherwise></c:choose></h4>
 				</div>
-				<div class="attendance-circle-progress mx-auto mb-3" data-value='65'>
+				<div class="attendance-circle-progress mx-auto mb-3" data-value='${DayPercent}'>
 					<span class="progress-left">
 						<span class="progress-bar border-success"></span>
 					</span>
@@ -330,7 +332,7 @@
 					</h6>
 
 					<div class="text-center mt-4">
-						<form id="attendanceForm" action="<c:url value='/Attendance/MarkAttendance'/>" method="post">
+						<form id="attendanceForm" action="<c:url value='/employee/dashboard'/>" method="post">
 							<c:if test="${not empty _csrf}">
 								<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
 							</c:if>
@@ -357,10 +359,10 @@
 						</div>
 						<div>
 							<p class="d-flex align-items-center fs-13">
-								<span class="avatar avatar-xs rounded-circle bg-success flex-shrink-0 me-2">
-									<i class="ti ti-arrow-up fs-12"></i>
+								<span class="avatar avatar-xs rounded-circle ${TodayChange >= 0 ? 'bg-success' : 'bg-danger'} flex-shrink-0 me-2">
+									<i class="ti ti-arrow-${TodayChange >= 0 ? 'up' : 'down'} fs-12"></i>
 								</span>
-								<span>5% This Week</span>
+								<span>${TodayChange >= 0 ? TodayChange : -TodayChange}% This Week</span>
 							</p>
 						</div>
 					</div>
@@ -376,10 +378,10 @@
 						</div>
 						<div>
 							<p class="d-flex align-items-center fs-13">
-								<span class="avatar avatar-xs rounded-circle bg-success flex-shrink-0 me-2">
-									<i class="ti ti-arrow-up fs-12"></i>
+								<span class="avatar avatar-xs rounded-circle ${WeekChange >= 0 ? 'bg-success' : 'bg-danger'} flex-shrink-0 me-2">
+									<i class="ti ti-arrow-${WeekChange >= 0 ? 'up' : 'down'} fs-12"></i>
 								</span>
-								<span>7% Last Week</span>
+								<span>${WeekChange >= 0 ? WeekChange : -WeekChange}% Last Week</span>
 							</p>
 						</div>
 					</div>
@@ -395,10 +397,10 @@
 						</div>
 						<div>
 							<p class="d-flex align-items-center fs-13 text-truncate">
-								<span class="avatar avatar-xs rounded-circle bg-danger flex-shrink-0 me-2">
-									<i class="ti ti-arrow-down fs-12"></i>
+								<span class="avatar avatar-xs rounded-circle ${MonthChange >= 0 ? 'bg-success' : 'bg-danger'} flex-shrink-0 me-2">
+									<i class="ti ti-arrow-${MonthChange >= 0 ? 'up' : 'down'} fs-12"></i>
 								</span>
-								<span>8% Last Month</span>
+								<span>${MonthChange >= 0 ? MonthChange : -MonthChange}% Last Month</span>
 							</p>
 						</div>
 					</div>
@@ -414,10 +416,10 @@
 						</div>
 						<div>
 							<p class="d-flex align-items-center fs-13 text-truncate">
-								<span class="avatar avatar-xs rounded-circle bg-danger flex-shrink-0 me-2">
-									<i class="ti ti-arrow-down fs-12"></i>
+								<span class="avatar avatar-xs rounded-circle ${OvertimeChange >= 0 ? 'bg-success' : 'bg-danger'} flex-shrink-0 me-2">
+									<i class="ti ti-arrow-${OvertimeChange >= 0 ? 'up' : 'down'} fs-12"></i>
 								</span>
-								<span>6% Last Month</span>
+								<span>${OvertimeChange >= 0 ? OvertimeChange : -OvertimeChange}% Last Month</span>
 							</p>
 						</div>
 					</div>
@@ -455,16 +457,9 @@
 						<div class="row">
 							<div class="col-md-12">
 								<div class="progress bg-transparent-dark mb-3" style="height: 24px;">
-									<div class="progress-bar bg-white rounded" role="progressbar" style="width: 18%;"></div>
-									<div class="progress-bar bg-success rounded me-2" role="progressbar" style="width: 18%;"></div>
-									<div class="progress-bar bg-warning rounded me-2" role="progressbar" style="width: 5%;"></div>
-									<div class="progress-bar bg-success rounded me-2" role="progressbar" style="width: 28%;"></div>
-									<div class="progress-bar bg-warning rounded me-2" role="progressbar" style="width: 17%;"></div>
-									<div class="progress-bar bg-success rounded me-2" role="progressbar" style="width: 22%;"></div>
-									<div class="progress-bar bg-warning rounded me-2" role="progressbar" style="width: 5%;"></div>
-									<div class="progress-bar bg-info rounded me-2" role="progressbar" style="width: 3%;"></div>
-									<div class="progress-bar bg-info rounded" role="progressbar" style="width: 2%;"></div>
-									<div class="progress-bar bg-white rounded" role="progressbar" style="width: 18%;"></div>
+									<c:forEach var="segment" items="${BarSegments}">
+										<div class="progress-bar ${segment.css} rounded" role="progressbar" style="width: ${segment.width}%;"></div>
+									</c:forEach>
 								</div>
 
 							</div>
@@ -565,7 +560,11 @@
 												</p>
 											</div>
 											<div class="avatar-list-stacked avatar-group-sm">
-												${Project1.taskMembersHtml}
+												<c:forEach var="member" items="${Project1.taskMembers}">
+													<span class="avatar avatar-rounded">
+														<img class="border border-white" src="${pageContext.request.contextPath}/${fn:escapeXml(member)}" alt="img">
+													</span>
+												</c:forEach>
 											</div>
 										</div>
 									</div>
@@ -630,7 +629,11 @@
 												</p>
 											</div>
 											<div class="avatar-list-stacked avatar-group-sm">
-												${Project2.taskMembersHtml}
+												<c:forEach var="member" items="${Project2.taskMembers}">
+													<span class="avatar avatar-rounded">
+														<img class="border border-white" src="${pageContext.request.contextPath}/${fn:escapeXml(member)}" alt="img">
+													</span>
+												</c:forEach>
 											</div>
 										</div>
 									</div>
@@ -718,27 +721,21 @@
 					<h5>Performance</h5>
 					<div class="dropdown">
 						<a href="javascript:void(0);" class="btn btn-white border btn-sm d-inline-flex align-items-center" data-bs-toggle="dropdown">
-							<i class="ti ti-calendar me-1"></i>2024
+							<i class="ti ti-calendar me-1"></i>${SelectedYear}
 						</a>
 						<ul class="dropdown-menu  dropdown-menu-end p-3">
-							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1">2024</a>
-							</li>
-							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1">2023</a>
-							</li>
-							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1">2022</a>
-							</li>
-						</ul>
+								<c:forEach var="y" items="${AppraisalYears}">
+									<li><a href="?year=${y}" class="dropdown-item rounded-1">${y}</a></li>
+								</c:forEach>
+							</ul>
 					</div>
 				</div>
 			</div>
 			<div class="card-body">
 				<div>
 					<div class="bg-light d-flex align-items-center rounded p-2">
-						<h3 class="me-2">98%</h3>
-						<span class="badge badge-outline-success bg-success-transparent rounded-pill me-1">12%</span>
+						<h3 class="me-2">${PerformanceScore}%</h3>
+						<span class="badge ${PerformanceChange >= 0 ? 'badge-outline-success bg-success-transparent' : 'badge-outline-danger bg-danger-transparent'} rounded-pill me-1">${PerformanceChange}%</span>
 						<span>vs last years</span>
 					</div>
 					<div id="performance_chart2"></div>
@@ -757,124 +754,43 @@
 					<h5>My Skills</h5>
 					<div class="dropdown">
 						<a href="javascript:void(0);" class="btn btn-white border btn-sm d-inline-flex align-items-center" data-bs-toggle="dropdown">
-							<i class="ti ti-calendar me-1"></i>2024
+							<i class="ti ti-calendar me-1"></i>${SelectedYear}
 						</a>
 						<ul class="dropdown-menu  dropdown-menu-end p-3">
-							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1">2024</a>
-							</li>
-							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1">2023</a>
-							</li>
-							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1">2022</a>
-							</li>
-						</ul>
+								<c:forEach var="y" items="${AppraisalYears}">
+									<li><a href="?year=${y}" class="dropdown-item rounded-1">${y}</a></li>
+								</c:forEach>
+							</ul>
 					</div>
 				</div>
 			</div>
 			<div class="card-body">
 				<div>
-					<div class="border border-dashed bg-transparent-light rounded p-2 mb-2">
-						<div class="d-flex align-items-center justify-content-between">
-							<div class="d-flex align-items-center">
-								<span class="d-block border border-2 h-12 border-primary rounded-5 me-2"></span>
-								<div>
-									<h6 class="fw-medium mb-1">Figma</h6>
-									<p>Updated : 15 May 2025</p>
+					<c:forEach var="skill" items="${Skills}" varStatus="st">
+						<div class="border border-dashed bg-transparent-light rounded p-2 ${st.last ? '' : 'mb-2'}">
+							<div class="d-flex align-items-center justify-content-between">
+								<div class="d-flex align-items-center">
+									<span class="d-block border border-2 h-12 border-${skill.color} rounded-5 me-2"></span>
+									<div>
+										<h6 class="fw-medium mb-1"><c:out value="${skill.name}"/></h6>
+										<p>Updated : <c:out value="${skill.updated}"/></p>
+									</div>
+								</div>
+								<div class="circle-progress circle-progress-md" data-value='${skill.percent}'>
+									<span class="progress-left">
+										<span class="progress-bar border-${skill.color}"></span>
+									</span>
+									<span class="progress-right">
+										<span class="progress-bar border-${skill.color}"></span>
+									</span>
+									<div class="progress-value">${skill.percent}%</div>
 								</div>
 							</div>
-							<div class="circle-progress circle-progress-md" data-value='95'>
-								<span class="progress-left">
-									<span class="progress-bar border-primary"></span>
-								</span>
-								<span class="progress-right">
-									<span class="progress-bar border-primary"></span>
-								</span>
-								<div class="progress-value">95%</div>
-							</div>
 						</div>
-					</div>
-					<div class="border border-dashed bg-transparent-light rounded p-2 mb-2">
-						<div class="d-flex align-items-center justify-content-between">
-							<div class="d-flex align-items-center">
-								<span class="d-block border border-2 h-12 border-success rounded-5 me-2"></span>
-								<div>
-									<h6 class="fw-medium mb-1">HTML</h6>
-									<p>Updated : 12 May 2025</p>
-								</div>
-							</div>
-							<div class="circle-progress circle-progress-md" data-value='85'>
-								<span class="progress-left">
-									<span class="progress-bar border-success"></span>
-								</span>
-								<span class="progress-right">
-									<span class="progress-bar border-success"></span>
-								</span>
-								<div class="progress-value">85%</div>
-							</div>
-						</div>
-					</div>
-					<div class="border border-dashed bg-transparent-light rounded p-2 mb-2">
-						<div class="d-flex align-items-center justify-content-between">
-							<div class="d-flex align-items-center">
-								<span class="d-block border border-2 h-12 border-purple rounded-5 me-2"></span>
-								<div>
-									<h6 class="fw-medium mb-1">CSS</h6>
-									<p>Updated : 12 May 2025</p>
-								</div>
-							</div>
-							<div class="circle-progress circle-progress-md" data-value='70'>
-								<span class="progress-left">
-									<span class="progress-bar border-purple"></span>
-								</span>
-								<span class="progress-right">
-									<span class="progress-bar border-purple"></span>
-								</span>
-								<div class="progress-value">70%</div>
-							</div>
-						</div>
-					</div>
-					<div class="border border-dashed bg-transparent-light rounded p-2 mb-2">
-						<div class="d-flex align-items-center justify-content-between">
-							<div class="d-flex align-items-center">
-								<span class="d-block border border-2 h-12 border-info rounded-5 me-2"></span>
-								<div>
-									<h6 class="fw-medium mb-1">Wordpress</h6>
-									<p>Updated : 15 May 2025</p>
-								</div>
-							</div>
-							<div class="circle-progress circle-progress-md" data-value='61'>
-								<span class="progress-left">
-									<span class="progress-bar border-info"></span>
-								</span>
-								<span class="progress-right">
-									<span class="progress-bar border-info"></span>
-								</span>
-								<div class="progress-value">61%</div>
-							</div>
-						</div>
-					</div>
-					<div class="border border-dashed bg-transparent-light rounded p-2">
-						<div class="d-flex align-items-center justify-content-between">
-							<div class="d-flex align-items-center">
-								<span class="d-block border border-2 h-12 border-dark rounded-5 me-2"></span>
-								<div>
-									<h6 class="fw-medium mb-1">Javascript</h6>
-									<p>Updated : 13 May 2025</p>
-								</div>
-							</div>
-							<div class="circle-progress circle-progress-md" data-value='58'>
-								<span class="progress-left">
-									<span class="progress-bar border-dark"></span>
-								</span>
-								<span class="progress-right">
-									<span class="progress-bar border-dark"></span>
-								</span>
-								<div class="progress-value">58%</div>
-							</div>
-						</div>
-					</div>
+					</c:forEach>
+					<c:if test="${empty Skills}">
+						<p class="text-center">No appraisal ratings yet.</p>
+					</c:if>
 				</div>
 			</div>
 		</div>
@@ -885,14 +801,19 @@
 				<div class="card-body">
 					<div class="text-center">
 						<h5 class="text-white mb-4">Team Birthday</h5>
-						<span class="avatar avatar-xl avatar-rounded mb-2">
-							<img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/users/user-35.jpg" alt="Img">
-						</span>
-						<div class="mb-3">
-							<h6 class="text-white fw-medium mb-1">Andrew Jermia</h6>
-							<p>IOS Developer</p>
-						</div>
-						<a href="#" class="btn btn-sm btn-primary">Send Wishes</a>
+						<c:choose>
+							<c:when test="${not empty Birthday}">
+								<span class="avatar avatar-xl avatar-rounded mb-2">
+									<img src="${pageContext.request.contextPath}/${fn:escapeXml(Birthday.profilePicture)}" alt="Img">
+								</span>
+								<div class="mb-3">
+									<h6 class="text-white fw-medium mb-1"><c:out value="${Birthday.fullName}"/></h6>
+									<p><c:out value="${Birthday.designation}"/></p>
+								</div>
+								<a href="mailto:${fn:escapeXml(Birthday.email)}" class="btn btn-sm btn-primary">Send Wishes</a>
+							</c:when>
+							<c:otherwise><p>No upcoming birthdays.</p></c:otherwise>
+						</c:choose>
 					</div>
 				</div>
 			</div>
@@ -908,6 +829,7 @@
 				<div class="card-body d-flex align-items-center justify-content-between p-3">
 					<div>
 						<h5 class="mb-1">Next Holiday</h5>
+						<p><c:out value="${NextHoliday}" default="None scheduled"/></p>
 
 					</div>
 					<a href="<c:url value='/Auth/NextHoliday'/>" class="btn btn-white btn-sm px-3">View All</a>
@@ -973,59 +895,32 @@
 				</div>
 			</div>
 			<div class="card-body">
-				<div class="d-flex align-items-start mb-4">
-					<a href="javascript:void(0);" class="avatar flex-shrink-0">
-						<img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/users/user-27.jpg" class="rounded-circle border border-2" alt="img">
-					</a>
-					<div class="ms-2">
-						<h6 class="fs-14 fw-medium text-truncate mb-1">Lex Murphy requested access to UNIX </h6>
-						<p class="fs-13 mb-2">Today at 9:42 AM</p>
-						<div class="d-flex align-items-center">
-							<a href="#" class="avatar avatar-sm border flex-shrink-0 me-2"><img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/social/pdf-icon.svg" class="w-auto h-auto" alt="Img"></a>
-							<h6 class="fw-normal"><a href="#">EY_review.pdf</a></h6>
+				<c:forEach var="note" items="${Notifications}" varStatus="st">
+					<div class="d-flex align-items-start ${st.last ? '' : 'mb-4'}">
+						<a href="javascript:void(0);" class="avatar flex-shrink-0">
+							<img src="${pageContext.request.contextPath}/${fn:escapeXml(note.picture)}" class="rounded-circle border border-2" alt="img">
+						</a>
+						<div class="ms-2">
+							<h6 class="fs-14 fw-medium text-truncate mb-1"><c:out value="${note.title}"/></h6>
+							<p class="fs-13 ${not empty note.filePath or note.actionable ? 'mb-2' : 'mb-0'}"><c:out value="${note.timeText}"/></p>
+							<c:if test="${not empty note.filePath}">
+								<div class="d-flex align-items-center">
+									<a href="${pageContext.request.contextPath}/${fn:escapeXml(note.filePath)}" class="avatar avatar-sm border flex-shrink-0 me-2"><img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/social/pdf-icon.svg" class="w-auto h-auto" alt="Img"></a>
+									<h6 class="fw-normal"><a href="${pageContext.request.contextPath}/${fn:escapeXml(note.filePath)}"><c:out value="${note.fileName}"/></a></h6>
+								</div>
+							</c:if>
+							<c:if test="${note.actionable}">
+								<div class="d-flex align-items-center">
+									<a href="#" class="btn btn-primary btn-sm me-2">Approve</a>
+									<a href="#" class="btn btn-outline-primary btn-sm">Decline</a>
+								</div>
+							</c:if>
 						</div>
 					</div>
-				</div>
-				<div class="d-flex align-items-start mb-4">
-					<a href="javascript:void(0);" class="avatar flex-shrink-0">
-						<img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/users/user-28.jpg" class="rounded-circle border border-2" alt="img">
-					</a>
-					<div class="ms-2">
-						<h6 class="fs-14 fw-medium text-truncate mb-1">Lex Murphy requested access to UNIX </h6>
-						<p class="fs-13 mb-0">Today at 10:00 AM</p>
-					</div>
-				</div>
-				<div class="d-flex align-items-start mb-4">
-					<a href="javascript:void(0);" class="avatar flex-shrink-0">
-						<img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/users/user-29.jpg" class="rounded-circle border border-2" alt="img">
-					</a>
-					<div class="ms-2">
-						<h6 class="fs-14 fw-medium text-truncate mb-1">Lex Murphy requested access to UNIX </h6>
-						<p class="fs-13 mb-2">Today at 10:50 AM</p>
-						<div class="d-flex align-items-center">
-							<a href="#" class="btn btn-primary btn-sm me-2">Approve</a>
-							<a href="#" class="btn btn-outline-primary btn-sm">Decline</a>
-						</div>
-					</div>
-				</div>
-				<div class="d-flex align-items-start mb-4">
-					<a href="javascript:void(0);" class="avatar flex-shrink-0">
-						<img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/users/user-30.jpg" class="rounded-circle border border-2" alt="img">
-					</a>
-					<div class="ms-2">
-						<h6 class="fs-14 fw-medium text-truncate mb-1">Lex Murphy requested access to UNIX </h6>
-						<p class="fs-13 mb-0">Today at 12:00 PM</p>
-					</div>
-				</div>
-				<div class="d-flex align-items-start">
-					<a href="javascript:void(0);" class="avatar flex-shrink-0">
-						<img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/users/user-33.jpg" class="rounded-circle border border-2" alt="img">
-					</a>
-					<div class="ms-2">
-						<h6 class="fs-14 fw-medium text-truncate mb-1">Lex Murphy requested access to UNIX </h6>
-						<p class="fs-13 mb-0">Today at 05:00 PM</p>
-					</div>
-				</div>
+				</c:forEach>
+				<c:if test="${empty Notifications}">
+					<p class="text-center">No notifications.</p>
+				</c:if>
 			</div>
 		</div>
 	</div>
@@ -1036,71 +931,40 @@
 					<h5>Meetings Schedule</h5>
 					<div class="dropdown">
 						<a href="javascript:void(0);" class="btn btn-white border btn-sm d-inline-flex align-items-center" data-bs-toggle="dropdown">
-							<i class="ti ti-calendar me-1"></i>Today
+							<i class="ti ti-calendar me-1"></i>${ScheduleLabel}
 						</a>
 						<ul class="dropdown-menu  dropdown-menu-end p-3">
 							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1">Today</a>
+								<a href="?schedule=today" class="dropdown-item rounded-1">Today</a>
 							</li>
 							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1">This Month</a>
+								<a href="?schedule=month" class="dropdown-item rounded-1">This Month</a>
 							</li>
 							<li>
-								<a href="javascript:void(0);" class="dropdown-item rounded-1">This Year</a>
+								<a href="?schedule=year" class="dropdown-item rounded-1">This Year</a>
 							</li>
 						</ul>
 					</div>
 				</div>
 			</div>
 			<div class="card-body schedule-timeline">
-				<div class="d-flex align-items-start">
-					<div class="d-flex align-items-center active-time">
-						<span>09:25 AM</span>
-						<span><i class="ti ti-point-filled text-primary fs-20"></i></span>
-					</div>
-					<div class="flex-fill ps-3 pb-4 timeline-flow">
-						<div class="bg-light p-2 rounded">
-							<p class="fw-medium text-gray-9 mb-1">Marketing Strategy Presentation</p>
-							<span>Marketing</span>
+				<c:forEach var="event" items="${Schedule}" varStatus="st">
+					<div class="d-flex align-items-start">
+						<div class="d-flex align-items-center active-time">
+							<span><c:out value="${event.day}"/></span>
+							<span><i class="ti ti-point-filled text-${event.color} fs-20"></i></span>
+						</div>
+						<div class="flex-fill ps-3 ${st.last ? '' : 'pb-4'} timeline-flow">
+							<div class="bg-light p-2 rounded">
+								<p class="fw-medium text-gray-9 mb-1"><c:out value="${event.title}"/></p>
+								<span><c:out value="${event.type}"/></span>
+							</div>
 						</div>
 					</div>
-				</div>
-				<div class="d-flex align-items-start">
-					<div class="d-flex align-items-center active-time">
-						<span>09:20 AM</span>
-						<span><i class="ti ti-point-filled text-secondary fs-20"></i></span>
-					</div>
-					<div class="flex-fill ps-3 pb-4 timeline-flow">
-						<div class="bg-light p-2 rounded">
-							<p class="fw-medium text-gray-9 mb-1">Design Review Hospital, doctors Management Project</p>
-							<span>Review</span>
-						</div>
-					</div>
-				</div>
-				<div class="d-flex align-items-start">
-					<div class="d-flex align-items-center active-time">
-						<span>09:18 AM</span>
-						<span><i class="ti ti-point-filled text-warning fs-20"></i></span>
-					</div>
-					<div class="flex-fill ps-3 pb-4 timeline-flow">
-						<div class="bg-light p-2 rounded">
-							<p class="fw-medium text-gray-9 mb-1">Birthday Celebration of Employee</p>
-							<span>Celebration</span>
-						</div>
-					</div>
-				</div>
-				<div class="d-flex align-items-start">
-					<div class="d-flex align-items-center active-time">
-						<span>09:10 AM</span>
-						<span><i class="ti ti-point-filled text-success fs-20"></i></span>
-					</div>
-					<div class="flex-fill ps-3 timeline-flow">
-						<div class="bg-light p-2 rounded">
-							<p class="fw-medium text-gray-9 mb-1">Update of Project Flow</p>
-							<span>Development</span>
-						</div>
-					</div>
-				</div>
+				</c:forEach>
+				<c:if test="${empty Schedule}">
+					<p class="text-center">Nothing scheduled.</p>
+				</c:if>
 			</div>
 		</div>
 	</div>
@@ -1129,7 +993,7 @@
 
 		// Chart options
 		var chartOptions = {
-			responsive: true
+			responsive: true,
 			cutout: '70%', // Donut hole
 			plugins: {
 				legend: {

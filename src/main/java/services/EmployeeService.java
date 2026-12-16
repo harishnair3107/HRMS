@@ -3,7 +3,10 @@ package services;
 
 import dao.EmployeeDao;
 import dto.Employee;
+import dto.EmployeeFilterDTO;
 import dto.EmployeeInsertDTO;
+import dto.EmployeeListDTO;
+
 import org.mindrot.jbcrypt.BCrypt;
 
 import java.sql.SQLException;
@@ -127,5 +130,59 @@ public int insertEmployee(EmployeeInsertDTO employee) throws SQLException {
 
     return employeeId;
 }
+
+
+public List<EmployeeListDTO> getFilteredEmployees(
+        EmployeeFilterDTO filter, int page) throws SQLException {
+
+    int limit = 10;
+    int offset = (page - 1) * limit;
+
+    return employeeDao.getFilteredEmployees(filter, limit, offset);
+}
+
+public int getFilteredEmployeeCount(EmployeeFilterDTO filter)
+        throws SQLException {
+
+    return employeeDao.getFilteredEmployeeCount(filter);
+}
+
+public int getFilteredTotalPages(EmployeeFilterDTO filter)
+        throws SQLException {
+
+    int total = getFilteredEmployeeCount(filter);
+    return (int) Math.ceil(total / 10.0);
+}
+
+public List<String> getDesignationOptions() throws SQLException {
+    return employeeDao.getDesignationOptions();
+}
+
+public int getEmployeeCountByStatus(String status) throws SQLException {
+
+    EmployeeFilterDTO filter = new EmployeeFilterDTO();
+
+    filter.setFromDate(null);
+    filter.setToDate(null);
+    filter.setDesignation("");
+    filter.setStatus(status);
+    filter.setSort("");
+
+    return employeeDao.getFilteredEmployeeCount(filter);
+}
+
+public int getNewJoinersCount() throws SQLException {
+
+    EmployeeFilterDTO filter = new EmployeeFilterDTO();
+
+    filter.setFromDate(null);
+    filter.setToDate(null);
+    filter.setDesignation("");
+    filter.setStatus("");
+    filter.setSort("last7");
+
+    return employeeDao.getFilteredEmployeeCount(filter);
+}
+
 
 }

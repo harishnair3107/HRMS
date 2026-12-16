@@ -31,7 +31,7 @@ public class AdminTaskController extends HttpServlet {
             case "delete":
                 int delId = Integer.parseInt(request.getParameter("id"));
                 taskService.removeTask(delId);
-                response.sendRedirect("admin/task?action=list");
+                response.sendRedirect("task?action=list");
                 break;
 
             case "updateStatus":
@@ -43,7 +43,7 @@ public class AdminTaskController extends HttpServlet {
                 if ("board".equals(redirectPage)) {
                     response.sendRedirect("task?action=board");
                 } else {
-                    response.sendRedirect("admin/task?action=list");
+                    response.sendRedirect("task?action=list");
                 }
                 break;
 
@@ -101,7 +101,7 @@ public class AdminTaskController extends HttpServlet {
 
             // अगर Task Board से add किया गया है तो वापस board पर भेजें
             if ("board".equals(request.getParameter("redirectPage"))) {
-                response.sendRedirect("admin/task?action=board");
+                response.sendRedirect("task?action=board");
                 return;
             }
         } else if ("assignBoard".equals(action)) {
@@ -109,10 +109,10 @@ public class AdminTaskController extends HttpServlet {
             int percentage = Integer.parseInt(request.getParameter("percentage"));
             String autoStatus = (percentage >= 100) ? "Completed" : (percentage >= 50 ? "Inprogress" : (percentage > 0 ? "Onhold" : "Pending"));
             taskService.changeTaskStatus(taskId, autoStatus);
-            response.sendRedirect("admin/task?action=board");
+            response.sendRedirect("task?action=board");
             return;
         }
 
-        response.sendRedirect("admin/task?action=list");
+        response.sendRedirect("task?action=list");
     }
 }

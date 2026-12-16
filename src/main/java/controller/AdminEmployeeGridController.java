@@ -1,56 +1,35 @@
 package controller;
 
+import services.AdminEmployeeService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.List;
 
-import dto.AdminDesignationListDTO;
-import dto.DepartmentDTO;
-
-/**
- * Servlet implementation class AdminEmployeeGridController
- */
 @WebServlet("/admin/employee-grid")
 public class AdminEmployeeGridController extends HttpServlet {
-	private static final long serialVersionUID = 1L;
-       
-    /**
-     * @see HttpServlet#HttpServlet()
-     */
-    public AdminEmployeeGridController() {
-        super();
-        // TODO Auto-generated constructor stub
-    }
+    private final AdminEmployeeService service = new AdminEmployeeService();
 
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
     @Override
-    protected void doGet(HttpServletRequest request,
-            HttpServletResponse response)
-            throws ServletException, IOException {
-
-        
-    
-            request.getRequestDispatcher(
-                "/WEB-INF/views/adminEmployeeGrid.jsp"
-            ).forward(request, response);
-
-      
+    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        HttpSession session = req.getSession(false);
+        if (session == null || session.getAttribute("userName") == null) {
+            res.sendRedirect(req.getContextPath() + "/index.jsp");
+            return;
+        }
+        if (!"Admin".equalsIgnoreCase(String.valueOf(session.getAttribute("role")))) {
+            res.sendError(HttpServletResponse.SC_FORBIDDEN);
+            return;
+        }
+        int limit = 12;
+        try { limit = Math.max(12, Math.min(1000, Integer.parseInt(req.getParameter("limit")))); }
+        catch (NumberFormatException ignored) { }
+        try {
+            req.setAttribute("employees", service.employees(limit));
+            req.setAttribute("stats", service.stats());
+        } catch (SQLException e) { throw new ServletException(e); }
+        req.setAttribute("limit", limit);
+        req.getRequestDispatcher("/WEB-INF/views/adminEmployeeGrid.jsp").forward(req, res);
     }
-
-
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
-	}
-
 }

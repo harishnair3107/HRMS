@@ -41,38 +41,43 @@ public class DepartmentDAO implements IDepartment {
         return departments;
     }
     
-    public List<AdminDepartmentListDTO> getAllDepartmentsList()
+    public List<AdminDepartmentListDTO> getAllDepartmentsList(String status)
             throws SQLException {
 
         List<AdminDepartmentListDTO> departments = new ArrayList<>();
 
-        String sql = "{CALL sp_get_all_departments()}";
+        String sql = "{CALL sp_get_all_departments_status(?)}";
 
         try (Connection con = DBConnection.getConnection();
-             CallableStatement cs = con.prepareCall(sql);
-             ResultSet rs = cs.executeQuery()) {
+             CallableStatement cs = con.prepareCall(sql)) {
 
-            while (rs.next()) {
+            cs.setString(1, status);
 
-                AdminDepartmentListDTO department = new AdminDepartmentListDTO();
+            try (ResultSet rs = cs.executeQuery()) {
 
-                department.setDepartmentId(
-                    rs.getInt("DepartmentId")
-                );
+                while (rs.next()) {
 
-                department.setName(
-                    rs.getString("Name")
-                );
+                    AdminDepartmentListDTO department =
+                            new AdminDepartmentListDTO();
 
-                department.setEmployeeCount(
-                    rs.getInt("EmployeeCount")
-                );
+                    department.setDepartmentId(
+                        rs.getInt("DepartmentId")
+                    );
 
-                department.setStatus(
-                    rs.getString("Status")
-                );
+                    department.setName(
+                        rs.getString("Name")
+                    );
 
-                departments.add(department);
+                    department.setEmployeeCount(
+                        rs.getInt("EmployeeCount")
+                    );
+
+                    department.setStatus(
+                        rs.getString("Status")
+                    );
+
+                    departments.add(department);
+                }
             }
         }
 
@@ -93,4 +98,40 @@ public class DepartmentDAO implements IDepartment {
             cs.execute();
         }
     }
+    
+    public boolean deactivateDepartment(int departmentId) throws SQLException {
+        String sql = "{CALL sp_deactivate_department(?)}";
+
+        try (Connection con = DBConnection.getConnection();
+             CallableStatement cs = con.prepareCall(sql)) {
+
+            cs.setInt(1, departmentId);
+
+            try (ResultSet rs = cs.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("affectedRows") > 0;
+                }
+            }
+        }
+
+        return false;
+    }
+
+public void updateDepartment(int departmentId,
+                             AdminAddDepartmentDTO department)
+        throws SQLException {
+
+    String sql = "{CALL sp_update_department(?, ?, ?)}";
+
+    try (Connection con = DBConnection.getConnection();
+         CallableStatement cs = con.prepareCall(sql)) {
+
+        cs.setInt(1, departmentId);
+        cs.setString(2, department.getDepartmentName());
+        cs.setString(3, department.getStatus());
+
+        cs.execute();
+    }
+}
+
 }

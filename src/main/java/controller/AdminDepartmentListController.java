@@ -40,20 +40,26 @@ public class AdminDepartmentListController extends HttpServlet {
                          HttpServletResponse response)
             throws ServletException, IOException {
 
+        String status = request.getParameter("status");
+
+        if (status == null || status.isEmpty()) {
+            status = "All";
+        }
+
         try {
+
             List<AdminDepartmentListDTO> departments =
-                    departmentService.getAllDepartmentsList();
+                    departmentService.getAllDepartmentsList(status);
 
             request.setAttribute("departments", departments);
+            request.setAttribute("selectedStatus", status);
 
             request.getRequestDispatcher(
                 "/WEB-INF/views/adminAddDepartment.jsp"
             ).forward(request, response);
 
         } catch (SQLException e) {
-            throw new ServletException(
-                "Unable to load departments", e
-            );
+            throw new ServletException("Unable to load departments", e);
         }
     }
 
@@ -74,8 +80,9 @@ public class AdminDepartmentListController extends HttpServlet {
                 status
             );
 
+            
             departmentService.addDepartment(department);
-
+            
             response.sendRedirect(
                 request.getContextPath() + "/admin/addDepartment?success=1"
             );
@@ -87,7 +94,7 @@ public class AdminDepartmentListController extends HttpServlet {
             try {
                 request.setAttribute(
                     "departments",
-                    departmentService.getAllDepartmentsList()
+                    departmentService.getAllDepartmentsList("All")
                 );
 
                 request.getRequestDispatcher(

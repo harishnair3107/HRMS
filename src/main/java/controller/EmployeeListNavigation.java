@@ -24,66 +24,150 @@ public class EmployeeListNavigation extends HttpServlet {
         employeeService = new EmployeeService();
     }
 
-    @Override
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
-            throws ServletException, IOException {
 
-        try {
 
-            int page = 1;
+@Override
+protected void doGet(HttpServletRequest request,
+                     HttpServletResponse response)
+        throws ServletException, IOException {
 
-            String pageParam = request.getParameter("page");
+    try {
 
-            if (pageParam != null) {
-                try {
-                    page = Math.max(1, Integer.parseInt(pageParam));
-                } catch (NumberFormatException e) {
-                    page = 1;
-                }
+        // Pagination
+        int page = 1;
+        String pageParam = request.getParameter("page");
+
+        if (pageParam != null) {
+            try {
+                page = Math.max(1, Integer.parseInt(pageParam));
+            } catch (NumberFormatException e) {
+                page = 1;
             }
+        }
 
-            // Fetch total employee count
-            int totalEmployees =
-                    employeeService.getTotalEmployees();
+        // Read filters
+        String fromDate = request.getParameter("fromDate");
+        String toDate = request.getParameter("toDate");
+        String designation = request.getParameter("designation");
+        String status = request.getParameter("status");
+        String sort = request.getParameter("sort");
 
-            // Calculate total pages
-            int totalPages =
-                    employeeService.getTotalPages(totalEmployees);
+        // Defaults
+        if (designation == null) designation = "";
+        if (status == null) status = "";
+        if (sort == null || sort.isEmpty()) sort = "desc";
 
-            // Prevent invalid page numbers
-            if (totalPages > 0 && page > totalPages) {
-                page = totalPages;
-            }
+        // Build filter DTO
+        dto.EmployeeFilterDTO filter = new dto.EmployeeFilterDTO();
 
-            // Fetch employees for current page
-            request.setAttribute(
+        filter.setFromDate(
+            fromDate == null || fromDate.isBlank()
+                ? null : java.time.LocalDate.parse(fromDate)
+        );
+
+        filter.setToDate(
+            toDate == null || toDate.isBlank()
+                ? null : java.time.LocalDate.parse(toDate)
+        );
+
+        if (filter.getFromDate() != null
+                && filter.getToDate() != null
+                && filter.getFromDate().isAfter(filter.getToDate())) {
+            throw new IllegalArgumentException(
+                    "From date cannot be after To date.");
+        }
+
+        if (!status.isEmpty()
+                && !status.equals("Active")
+                && !status.equals("Inactive")) {
+            throw new IllegalArgumentException("Invalid status filter.");
+        }
+
+        if (!sort.equals("last7")
+                && !sort.equals("asc")
+                && !sort.equals("desc")) {
+            throw new IllegalArgumentException("Invalid sorting option.");
+        }
+
+        filter.setDesignation(designation);
+        filter.setStatus(status);
+        filter.setSort(sort);
+
+        // Filtered count and pagination
+        int totalEmployees =
+                employeeService.getFilteredEmployeeCount(filter);
+
+        int totalPages =
+                (int) Math.ceil(totalEmployees / 10.0);
+
+        if (totalPages > 0 && page > totalPages) {
+            page = totalPages;
+        }
+
+        if (page < 1) page = 1;
+
+        request.setAttribute(
                 "employees",
-                employeeService.getEmployees(page)
-            );
+                employeeService.getFilteredEmployees(filter, page)
+        );
 
-            request.setAttribute("currentPage", page);
-            request.setAttribute("totalPages", totalPages);
-            request.setAttribute("totalEmployees", totalEmployees);
+        request.setAttribute("currentPage", page);
+        request.setAttribute("totalPages", totalPages);
+        request.setAttribute("totalEmployees", totalEmployees);
 
-            request.setAttribute(
+        request.setAttribute(
                 "startEntry",
                 totalEmployees == 0 ? 0 : (page - 1) * 10 + 1
-            );
+        );
 
-            request.setAttribute(
+        request.setAttribute(
                 "endEntry",
                 Math.min(page * 10, totalEmployees)
-            );
+        );
 
-            request.getRequestDispatcher(
-            	    "/WEB-INF/views/adminemployee-list.jsp"
-            	).forward(request, response);
-        } catch (SQLException e) {
+        // Keep filter selections in JSP
+        request.setAttribute("fromDate", fromDate);
+        request.setAttribute("toDate", toDate);
+        request.setAttribute("selectedDesignation", designation);
+        request.setAttribute("selectedStatus", status);
+        request.setAttribute("selectedSort", sort);
 
-            throw new ServletException(
-                "Unable to load employees", e
-            );
-        }
+        // Dynamic dropdown and dashboard counts
+        request.setAttribute(
+                "designations",
+                employeeService.getDesignationOptions()
+        );
+
+        request.setAttribute(
+                "activeEmployees",
+                employeeService.getEmployeeCountByStatus("Active")
+        );
+
+        request.setAttribute(
+                "inactiveEmployees",
+                employeeService.getEmployeeCountByStatus("Inactive")
+        );
+
+        request.setAttribute(
+                "newJoiners",
+                employeeService.getNewJoinersCount()
+        );
+
+        request.getRequestDispatcher(
+                "/WEB-INF/views/adminemployee-list.jsp"
+        ).forward(request, response);
+
+    } catch (IllegalArgumentException e) {
+
+        response.sendError(
+                HttpServletResponse.SC_BAD_REQUEST,
+                e.getMessage()
+        );
+
+    } catch (SQLException e) {
+
+        throw new ServletException("Unable to load employees", e);
     }
+}
+
 }

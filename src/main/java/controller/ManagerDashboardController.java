@@ -1,46 +1,100 @@
 package controller;
 
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.Map;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
+import jakarta.servlet.http.HttpSession;
 
-/**
- * Servlet implementation class ManagerDashboardController
- */
+import services.EmployeeDashboardService;
+
 @WebServlet("/manager/dashboard")
 public class ManagerDashboardController extends HttpServlet {
-	private static final long serialVersionUID = 1L;
-       
-    /**
-     * @see HttpServlet#HttpServlet()
-     */
-    public ManagerDashboardController() {
-        super();
-        // TODO Auto-generated constructor stub
+
+    private static final long serialVersionUID = 1L;
+
+    // Set these to your real paths.
+    private static final String VIEW = "/WEB-INF/views/manager-dashboard.jsp";
+    private static final String LOGIN = "/index.jsp";
+
+    private final EmployeeDashboardService service = new EmployeeDashboardService();
+
+    private Integer getLoggedInUserId(HttpServletRequest request) {
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("userId") == null) {
+            return null;
+        }
+
+        String role = (String) session.getAttribute("role");
+
+        if (role == null || !(role.equalsIgnoreCase("EMPLOYEE") || role.equalsIgnoreCase("MANAGER"))) {
+            return null;
+        }
+
+        try {
+            return Integer.parseInt(
+                session.getAttribute("userId").toString()
+            );
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
     @Override
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        request.getRequestDispatcher(
-            "/WEB-INF/views/manager-dashboard.jsp"
-        ).forward(request, response);
+        Integer userId = getLoggedInUserId(request);
+        if (userId == null) {
+            response.sendRedirect(request.getContextPath() + LOGIN);
+            return;
+        }
+
+        Integer year = null;
+        try {
+            year = Integer.valueOf(request.getParameter("year"));
+        } catch (NumberFormatException e) {
+            // no year chosen
+        }
+
+        try {
+            Map<String, Object> data = service.load(userId, year, request.getParameter("schedule"));
+            if (data == null) {
+                response.sendRedirect(request.getContextPath() + LOGIN);
+                return;
+            }
+            data.forEach(request::setAttribute);
+        } catch (SQLException e) {
+            throw new ServletException("Could not load the dashboard", e);
+        }
+
+        request.getRequestDispatcher(VIEW).forward(request, response);
     }
 
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
-	}
+    /* The punch button. */
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
+        Integer userId = getLoggedInUserId(request);
+        if (userId == null) {
+            response.sendRedirect(request.getContextPath() + LOGIN);
+            return;
+        }
+
+        try {
+            service.punch(userId);
+        } catch (SQLException e) {
+            throw new ServletException("Could not save attendance", e);
+        }
+
+        response.sendRedirect(request.getContextPath() + "/manager/dashboard");
+    }
 }
