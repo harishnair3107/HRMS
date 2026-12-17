@@ -197,14 +197,26 @@
                     </li>
 
                     <li class="submenu">
-                        <a href="javascript:void(0);">
-                            <i class="ti ti-ticket"></i><span>Tickets</span><span class="menu-arrow"></span>
-                        </a>
-                        <ul>
-                            <li><a href="${pageContext.request.contextPath}/employee/tickets">Tickets</a></li>
-                            <li><a href="${pageContext.request.contextPath}/employee/ticket-details">Ticket Details</a></li>
-                        </ul>
-                    </li>
+    <a href="javascript:void(0);">
+        <i class="ti ti-ticket"></i>
+        <span>Tickets</span>
+        <span class="menu-arrow"></span>
+    </a>
+
+    <ul>
+        <li>
+            <a href="${pageContext.request.contextPath}/employee-tickets/list">
+                Tickets
+            </a>
+        </li>
+
+        <li>
+            <a href="${pageContext.request.contextPath}/employee-tickets/assigned">
+                Assigned Tickets
+            </a>
+        </li>
+    </ul>
+</li>
 
                     <li class="mt-3">
                         <a href="${pageContext.request.contextPath}/logout">

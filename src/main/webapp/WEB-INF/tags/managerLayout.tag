@@ -82,11 +82,26 @@
           </ul>
         </li>
         <li class="submenu">
-          <a href="javascript:void(0);"><i class="ti ti-ticket"></i><span>Tickets</span><span class="menu-arrow"></span></a>
-          <ul>
-            <li><a href="${pageContext.request.contextPath}/manager/tickets">Tickets</a></li><li><a href="${pageContext.request.contextPath}/manager/ticket-details">Ticket Details</a></li>
-          </ul>
+    <a href="javascript:void(0);">
+        <i class="ti ti-ticket"></i>
+        <span>Tickets</span>
+        <span class="menu-arrow"></span>
+    </a>
+
+    <ul>
+        <li>
+            <a href="${pageContext.request.contextPath}/manager-tickets/list">
+                Tickets
+            </a>
         </li>
+
+        <li>
+            <a href="${pageContext.request.contextPath}/manager-tickets/pending">
+                Assign Ticket
+            </a>
+        </li>
+    </ul>
+</li>
               <li><a href="${pageContext.request.contextPath}/logout"><i class="ti ti-logout"></i><span>Logout</span></a></li>
             </ul>
           </li>

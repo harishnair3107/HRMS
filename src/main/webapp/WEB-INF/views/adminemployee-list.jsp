@@ -570,10 +570,18 @@
 
                                     <div class="action-icon d-inline-flex">
 
-                                        <a href="#" class="me-2" title="Edit">
-
+                                        <a href="#" class="me-2 edit-employee-btn" title="Edit Employee"
+                                           data-bs-toggle="modal" data-bs-target="#edit_employee"
+                                           data-id="${emp.employeeId}"
+                                           data-name="${emp.employeeName}"
+                                           data-email="${emp.email}"
+                                           data-phone="${emp.phone}"
+                                           data-department="${emp.department}"
+                                           data-designation="${emp.designation}"
+                                           data-joining-date="${emp.joiningDate}"
+                                           data-status="${emp.status}"
+                                           data-about="${emp.about}">
                                             <i class="ti ti-edit"></i>
-
                                         </a>
 
 
@@ -993,5 +1001,85 @@
     </div>
 
 
+
+
+    <!-- Edit Employee Modal (restored) -->
+    <div class="modal fade" id="edit_employee" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="d-flex align-items-center">
+                        <h4 class="modal-title me-2">Edit Employee</h4>
+                        <span class="text-muted" id="editEmployeeIdLabel"></span>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Connect this form to your update servlet when its URL is confirmed. -->
+                <form id="editEmployeeForm" action="#" method="post">
+                    <div class="modal-body">
+                        <input type="hidden" name="employeeId" id="editEmployeeId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="editEmployeeName" class="form-label">Employee Name</label>
+                                <input type="text" class="form-control" id="editEmployeeName" name="employeeName">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editEmployeeEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="editEmployeeEmail" name="email">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editEmployeePhone" class="form-label">Phone Number</label>
+                                <input type="text" class="form-control" id="editEmployeePhone" name="phoneNumber">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editEmployeeDepartment" class="form-label">Department</label>
+                                <input type="text" class="form-control" id="editEmployeeDepartment" name="department" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editEmployeeDesignation" class="form-label">Designation</label>
+                                <input type="text" class="form-control" id="editEmployeeDesignation" name="designation" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editEmployeeJoiningDate" class="form-label">Joining Date</label>
+                                <input type="text" class="form-control" id="editEmployeeJoiningDate" name="joiningDate" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editEmployeeStatus" class="form-label">Status</label>
+                                <input type="text" class="form-control" id="editEmployeeStatus" name="status" readonly>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label for="editEmployeeAbout" class="form-label">About Employee</label>
+                                <textarea class="form-control" id="editEmployeeAbout" name="aboutEmployee" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" disabled title="Connect your update servlet to enable saving">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.edit-employee-btn').forEach(function (button) {
+            button.addEventListener('click', function () {
+                document.getElementById('editEmployeeId').value = this.dataset.id || '';
+                document.getElementById('editEmployeeIdLabel').textContent = 'Employee ID: ' + (this.dataset.id || '');
+                document.getElementById('editEmployeeName').value = this.dataset.name || '';
+                document.getElementById('editEmployeeEmail').value = this.dataset.email || '';
+                document.getElementById('editEmployeePhone').value = this.dataset.phone || '';
+                document.getElementById('editEmployeeDepartment').value = this.dataset.department || '';
+                document.getElementById('editEmployeeDesignation').value = this.dataset.designation || '';
+                document.getElementById('editEmployeeJoiningDate').value = this.dataset.joiningDate || '';
+                document.getElementById('editEmployeeStatus').value = this.dataset.status || '';
+                document.getElementById('editEmployeeAbout').value = this.dataset.about || '';
+            });
+        });
+    });
+    </script>
 
 </layout:layout>
