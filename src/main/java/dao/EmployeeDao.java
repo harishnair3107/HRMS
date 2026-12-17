@@ -235,6 +235,19 @@ public List<String> getDesignationOptions() throws SQLException {
 
     return designations;
 }
+ public List<String> getDepartmentActive() throws SQLException{
+	 List<String> departments = new ArrayList<>();
+	 String sql="{call sp_departments_active()}";
+	 try (Connection con = DBConnection.getConnection();
+	         CallableStatement cs = con.prepareCall(sql);
+	         ResultSet rs = cs.executeQuery()) {
+
+	        while (rs.next()) {
+	            departments.add(rs.getString("Name"));
+	        }
+	    }
+	 return departments;
+ }
 
 
 

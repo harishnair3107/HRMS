@@ -69,7 +69,7 @@ public class AdminRoleController extends HttpServlet {
             if (userId == null) {
 
                 response.sendRedirect(
-                    request.getContextPath() + "/login"
+                    request.getContextPath() + "/index.jsp"
                 );
                 return;
             }

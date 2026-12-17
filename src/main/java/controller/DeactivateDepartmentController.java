@@ -25,7 +25,7 @@ public class DeactivateDepartmentController extends HttpServlet {
         try {
             int departmentId = Integer.parseInt(
                     request.getParameter("departmentId"));
-
+            	System.out.println(departmentId);
             departmentService.deactivateDepartment(departmentId);
 
             response.sendRedirect(

@@ -579,8 +579,7 @@
                                            data-department="${emp.department}"
                                            data-designation="${emp.designation}"
                                            data-joining-date="${emp.joiningDate}"
-                                           data-status="${emp.status}"
-                                           data-about="${emp.about}">
+                                           data-status="${emp.status}">
                                             <i class="ti ti-edit"></i>
                                         </a>
 
@@ -904,7 +903,7 @@
 
                                 <input type="file" name="profileImage"
 
-                                       class="form-control" accept="image/\">
+                                       class="form-control" accept="image/*">
 
                             </div>
 
@@ -1034,11 +1033,15 @@
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="editEmployeeDepartment" class="form-label">Department</label>
-                                <input type="text" class="form-control" id="editEmployeeDepartment" name="department" readonly>
+                                <select class="form-select" id="editEmployeeDepartment" name="departmentId" required>
+                                    <option value="">Select Department</option>
+                                </select>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="editEmployeeDesignation" class="form-label">Designation</label>
-                                <input type="text" class="form-control" id="editEmployeeDesignation" name="designation" readonly>
+                                <select class="form-select" id="editEmployeeDesignation" name="designationId" required disabled>
+                                    <option value="">Select Department First</option>
+                                </select>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="editEmployeeJoiningDate" class="form-label">Joining Date</label>
@@ -1065,19 +1068,170 @@
 
     <script>
     document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.edit-employee-btn').forEach(function (button) {
-            button.addEventListener('click', function () {
-                document.getElementById('editEmployeeId').value = this.dataset.id || '';
-                document.getElementById('editEmployeeIdLabel').textContent = 'Employee ID: ' + (this.dataset.id || '');
-                document.getElementById('editEmployeeName').value = this.dataset.name || '';
-                document.getElementById('editEmployeeEmail').value = this.dataset.email || '';
-                document.getElementById('editEmployeePhone').value = this.dataset.phone || '';
-                document.getElementById('editEmployeeDepartment').value = this.dataset.department || '';
-                document.getElementById('editEmployeeDesignation').value = this.dataset.designation || '';
-                document.getElementById('editEmployeeJoiningDate').value = this.dataset.joiningDate || '';
-                document.getElementById('editEmployeeStatus').value = this.dataset.status || '';
-                document.getElementById('editEmployeeAbout').value = this.dataset.about || '';
+        const $ = window.jQuery;
+        if (!$) return;
+
+        const contextPath = "${pageContext.request.contextPath}";
+
+        function loadDesignations($desigSelect, departmentId, selectedDesigName) {
+            $desigSelect.empty();
+
+            if (!departmentId) {
+                $desigSelect.append($("<option>", {
+                    value: "",
+                    text: "Select Department First"
+                })).prop("disabled", true);
+                return;
+            }
+
+            $desigSelect.append($("<option>", {
+                value: "",
+                text: "Loading designations..."
+            })).prop("disabled", true);
+
+            $.ajax({
+                url: contextPath + "/designations",
+                type: "GET",
+                data: { departmentId: departmentId },
+                dataType: "json",
+                success: function (designations) {
+                    $desigSelect.empty().append($("<option>", {
+                        value: "",
+                        text: "Select Designation"
+                    }));
+
+                    if (!designations || designations.length === 0) {
+                        $desigSelect.empty().append($("<option>", {
+                            value: "",
+                            text: "No designations available"
+                        })).prop("disabled", true);
+                        return;
+                    }
+
+                    let matchedId = "";
+                    const targetName = (selectedDesigName || "").trim().toLowerCase();
+
+                    $.each(designations, function (_, designation) {
+                        $desigSelect.append($("<option>", {
+                            value: designation.designationId,
+                            text: designation.name
+                        }));
+                        if (targetName && (designation.name || "").trim().toLowerCase() === targetName) {
+                            matchedId = String(designation.designationId);
+                        }
+                    });
+
+                    $desigSelect.prop("disabled", false);
+                    if (matchedId) {
+                        $desigSelect.val(matchedId);
+                    }
+                },
+                error: function () {
+                    $desigSelect.empty().append($("<option>", {
+                        value: "",
+                        text: "Failed to load designations"
+                    })).prop("disabled", true);
+                }
             });
+        }
+
+        function loadDepartments($deptSelect, $desigSelect, selectedDeptName, selectedDesigName) {
+            $deptSelect.empty().append($("<option>", {
+                value: "",
+                text: "Loading departments..."
+            }));
+
+            $desigSelect.empty().append($("<option>", {
+                value: "",
+                text: "Select Department First"
+            })).prop("disabled", true);
+
+            $.ajax({
+                url: contextPath + "/departments",
+                type: "GET",
+                dataType: "json",
+                success: function (departments) {
+                    $deptSelect.empty().append($("<option>", {
+                        value: "",
+                        text: "Select Department"
+                    }));
+
+                    if (!departments || departments.length === 0) {
+                        $deptSelect.empty().append($("<option>", {
+                            value: "",
+                            text: "No active departments available"
+                        }));
+                        return;
+                    }
+
+                    let matchedDeptId = "";
+                    const targetName = (selectedDeptName || "").trim().toLowerCase();
+
+                    $.each(departments, function (_, department) {
+                        $deptSelect.append($("<option>", {
+                            value: department.departmentId,
+                            text: department.name
+                        }));
+                        if (targetName && (department.name || "").trim().toLowerCase() === targetName) {
+                            matchedDeptId = String(department.departmentId);
+                        }
+                    });
+
+                    if (matchedDeptId) {
+                        $deptSelect.val(matchedDeptId);
+                        loadDesignations($desigSelect, matchedDeptId, selectedDesigName);
+                    }
+                },
+                error: function () {
+                    $deptSelect.empty().append($("<option>", {
+                        value: "",
+                        text: "Failed to load departments"
+                    }));
+                }
+            });
+        }
+
+        // Insert Modal: load departments on open & designations on department change
+        const $addDept = $("#department");
+        const $addDesig = $("#designation");
+
+        $("#add_employee").on("show.bs.modal", function () {
+            $("#addEmployeeForm")[0].reset();
+            loadDepartments($addDept, $addDesig, null, null);
+        });
+
+        $addDept.on("change", function () {
+            loadDesignations($addDesig, $(this).val(), null);
+        });
+
+        // Edit Modal: populate fields and load departments & designations on open
+        const $editModal = $("#edit_employee");
+        const $editDept = $("#editEmployeeDepartment");
+        const $editDesig = $("#editEmployeeDesignation");
+
+        $editModal.on("show.bs.modal", function (event) {
+            const $btn = $(event.relatedTarget);
+            if (!$btn.length) return;
+
+            $("#editEmployeeId").val($btn.data("id") || "");
+            $("#editEmployeeIdLabel").text("Employee ID: " + ($btn.data("id") || ""));
+            $("#editEmployeeName").val($btn.data("name") || "");
+            $("#editEmployeeEmail").val($btn.data("email") || "");
+            $("#editEmployeePhone").val($btn.data("phone") || "");
+            $("#editEmployeeJoiningDate").val($btn.data("joiningDate") || "");
+            $("#editEmployeeStatus").val($btn.data("status") || "");
+            $("#editEmployeeAbout").val("");
+
+            loadDepartments(
+                $editDept,
+                $editDesig,
+                $btn.data("department") || "",
+                $btn.data("designation") || ""
+            );
+        });
+
+        $editDept.on("change", function () {
+            loadDesignations($editDesig, $(this).val(), null);
         });
     });
     </script>
